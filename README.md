@@ -56,15 +56,17 @@ Data is distributed across multiple concentric rings, each serving a specific pu
 ### Decoding Pipeline
 
 ```
-┌───────────┐    ┌────────────┐    ┌────────────┐    ┌────────────┐    ┌───────────┐
-│ Load      │─►│ HSV Color   │─►│ Contour     │─►│ Ring Group  │─►│ Bit       │
-│ Image     │   │ Threshold   │   │ Detection   │   │ Assignment  │   │ Extraction│
-└───────────┘   └────────────┘   └────────────┘   └────────────┘   └───────────┘
-    │                                                                  │
-    │    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐           │
-    └─►│ Calibrate   │─►│ Find Marker │─►│ Decode      │◄───────────┘
-         │ North (R0)  │   │ Pattern     │   │ UTF-8 Text  │
-         └─────────────┘   └─────────────┘   └─────────────┘
+┌─────────────┐   ┌─────────────┐   ┌─────────────┐   ┌─────────────┐
+│ Load        │──►│ HSV Color   │──►│ Contour     │──►│ Ring Group  │
+│ Image       │   │ Threshold   │   │ Detection   │   │ Assignment  │
+└─────────────┘   └─────────────┘   └─────────────┘   └──────┬──────┘
+                                                             │
+       ┌─────────────────────────────────────────────────────┘
+       ▼
+┌─────────────┐   ┌─────────────┐   ┌─────────────┐   ┌─────────────┐
+│ Calibrate   │──►│ Find Marker │──►│ Bit         │──►│ Decode      │
+│ North (R0)  │   │ Pattern     │   │ Extraction  │   │ UTF-8 Text  │
+└─────────────┘   └─────────────┘   └─────────────┘   └─────────────┘
 ```
 
 1. **HSV Thresholding** — Separates green and red nodes using HSV color ranges
